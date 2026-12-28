@@ -1,0 +1,60 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="success-section">
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>Payment Successful!</h2>
+
+        <p>
+            Congratulations! Your payment has been completed successfully.
+            Thank you for your purchase.
+        </p>
+
+        <div class="payment-details">
+
+            <h5>Payment Details</h5>
+
+            <div class="detail-row">
+                <span>Order ID</span>
+                <strong>{{order_id}}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment ID</span>
+                <strong>{{ payment_id }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Amount Paid</span>
+                <strong>₹{{ amount }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment Status</span>
+                <strong class="paid">Successful</strong>
+            </div>
+
+        </div>
+
+        <a href="{% url 'shop' %}" class="success-btn">
+            Continue Shopping
+        </a>
+
+        <a href="{% url 'index' %}" class="home-link">
+            Back to Home
+        </a>
+        <a href="{% url 'myorders' %}" class="success-btn">
+             View My Orders 
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

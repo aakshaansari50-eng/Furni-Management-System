@@ -1,0 +1,173 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="cart-page">
+    <div class="cart-container">
+
+        <div class="row">
+
+            <!-- LEFT CART SECTION -->
+            <div class="col-lg-8">
+
+                <div class="cart-box">
+
+                    <!-- TABLE HEADING -->
+                    <div class="cart-header">
+                        <div class="product-heading">Product</div>
+                        <div>Price</div>
+                        <div>Quantity</div>
+                        <div>Subtotal</div>
+                        <div>Action</div>
+                    </div>
+
+                    {% for i in cart %}
+
+                    <!-- PRODUCT ROW -->
+                    <div class="cart-row">
+
+                        <div class="cart-product-info">
+                            <img src="{{i.product.pimage.url}}" alt="{{i.product.pname}}">
+                            <h5>{{i.product.pname}}</h5>
+                        </div>
+
+                        <div class="cart-price">
+                            ₹{{i.product.pprice}}
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="quantity-box">
+
+                            <form method="POST" action="{% url 'updateqty' pk=i.pk %}">
+                                {% csrf_token %}
+
+                                <button type="submit" name="action" value="decrease">−</button>
+
+                                <input type="number" value="{{i.qty}}" min="1" readonly>
+
+                                <button type="submit" name="action" value="increase">+</button>
+
+                            </form>
+
+                        </div>
+
+                        <!-- SUBTOTAL -->
+                        <div class="cart-subtotal">
+                            ₹{{i.product.pprice}}
+                        </div>
+
+                        <!-- ACTION -->
+                        <div class="cart-action">
+                            <a href="{% url 'decart' pk=i.pk %}">
+                                <span>🗑</span> Remove
+                            </a>
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-cart">
+                        <h4>Your Cart is Empty!</h4>
+                        <a href="{% url 'shop' %}">Continue Shopping</a>
+                    </div>
+
+                    {% endfor %}
+
+                    <!-- CONTINUE SHOPPING -->
+                    <div class="continue-shopping">
+                        <a href="{% url 'shop' %}">
+                            ← Continue Shopping
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT ORDER SUMMARY -->
+            <div class="col-lg-4">
+
+                <div class="summary-box">
+
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong><span id="subtotal">{{net}}</span></strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Shipping</span>
+                        <strong>₹<span id="shipping">{{shipping}}</span></strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="total-line">
+                        <strong>Total</strong>
+                        <strong>₹<span id="grand-total">{{net}}</span></strong>
+                    </div>
+
+                    <a href="{% url 'checkout' %}" class="checkout-btn" id="rzp-button1">
+                        Proceed to Checkout →
+                    </a>
+
+                    <p class="secure-payment">
+                        Secure checkout • Safe payment
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- RAZORPAY -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "rzp_test_U4IveaBoNMsnHm",
+    "amount": "{{context.payment.amount}}",
+    "currency": "INR",
+    "name": "Furni",
+    "description": "Test Payment",
+    "order_id": "{{context.payment.id}}",
+
+
+    "handler": function (response) {
+        alert("Payment Successful!");
+
+        window.location.href = `/success/?payment_id=${response.razorpay_payment_id}&order_id=${response.razorpay_order_id}&signature=${response.razorpay_signature}`;
+    },
+    "theme": {
+        "color": "#3399cc"
+    }
+};
+
+var rzp1 = new Razorpay(options);
+
+rzp1.on('payment.failed', function (response){
+    alert("Payment Failed!");
+    console.log(response.error.code);
+    console.log(response.error.description);
+    console.log(response.error.source);
+    console.log(response.error.step);
+    console.log(response.error.reason);
+    console.log(response.error.metadata.order_id);
+    console.log(response.error.metadata.payment_id);
+});
+
+document.getElementById('rzp-button1').onclick = function(e) {
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+
+{% endblock %}

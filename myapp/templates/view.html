@@ -1,0 +1,50 @@
+
+{% extends 'sheader.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="untree_co-section product-section before-footer-section">
+    <div class="container">
+        <div class="row">
+
+            {% for i in product %}
+
+            <div class="col-12 col-md-4 col-lg-3 mb-4">
+
+                <div class="product-card">
+
+                    <a class="product-item" href="#">
+
+                        <img src="{{i.pimage.url}}" class="img-fluid product-thumbnail">
+
+                        <h3 class="product-title">{{i.pname}}</h3>
+
+                        <strong class="product-price">{{i.pprice}}</strong>
+
+                    </a>
+
+                    <div class="product-buttons">
+
+                        <a href="{% url 'edit' pk=i.pk %}" class="btn btn-primary">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete' pk=i.pk %}" class="btn btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this product?')">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
