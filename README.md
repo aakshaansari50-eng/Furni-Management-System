@@ -35,14 +35,6 @@ Furni/
 
 *Note: Update folder and app names according to your actual project structure.*
 
-## Screenshots
-
-Add your actual project screenshots inside the `screenshots/` folder.
-
-- **Home Page:** `![Home Page](screenshots/home.png)`
-- **Furniture Collection:** `![Furniture Collection](screenshots/products.png)`
-- **Product Details:** `![Product Details](screenshots/product-details.png)`
-- **Shopping Cart:** `![Shopping Cart](screenshots/cart.png)`
 
 ## Installation Guide
 
